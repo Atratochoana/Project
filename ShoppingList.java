@@ -16,6 +16,8 @@ public class ShoppingList {
         int selection = 0;
         do {
 
+            System.out.println(getCollected("Orange"));
+
             o.printBorder();
 
             Scanner scanner = new Scanner(System.in);
@@ -190,5 +192,40 @@ public class ShoppingList {
             
             o.addLine(it.get("Name").getAsString(), it.get("NumsCollected").getAsInt(), it.get("NumToCollect").getAsInt());
         }
+    }
+
+    public static int getCollected(String name) {
+        JsonObject d = readItems();
+
+        JsonArray items =  d.getAsJsonArray("Items");
+
+        int size = (items.asList().size());
+
+        for (int i = 0; i < size; i++) {
+            JsonObject it = items.get(i).getAsJsonObject();
+
+            if (it.get("Name").getAsString().equals(name)) {
+                return (it.get("NumsCollected").getAsInt());
+            }
+        }
+
+        return 0;
+    }
+
+    public static int getToCollect(String name) {
+        JsonObject d = readItems();
+
+        JsonArray items =  d.getAsJsonArray("Items");
+
+        int size = (items.asList().size());
+
+        for (int i = 0; i < size; i++) {
+            JsonObject it = items.get(i).getAsJsonObject();
+
+            if (it.get("Name").getAsString().equals(name)) {
+                return (it.get("NumsToCollect").getAsInt());
+            }
+        }
+        return 0;
     }
 };
