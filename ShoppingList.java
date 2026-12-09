@@ -16,7 +16,8 @@ public class ShoppingList {
         int selection = 0;
         do {
 
-            System.out.println(getCollected("Orange"));
+            System.out.println(getToCollect("Test"));
+            System.out.println(getCollected("Test"));
 
             o.printBorder();
 
@@ -223,9 +224,10 @@ public class ShoppingList {
             JsonObject it = items.get(i).getAsJsonObject();
 
             if (it.get("Name").getAsString().equals(name)) {
-                return (it.get("NumsToCollect").getAsInt());
+                return (it.get("NumToCollect").getAsInt());
             }
         }
+
         return 0;
     }
 };

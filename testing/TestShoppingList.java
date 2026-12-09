@@ -6,9 +6,14 @@ public class TestShoppingList {
 
    
    @Test
-	public void addedItemCount() {
-      shoppingList.addItem("Test", 5);
-      assertEquals(shoppingList.getCollected("Test"),5);
-      shoppingList.removeItem("Test");
+	public void currentCount() {
+      int expected = shoppingList.getCollected("Test");
+      assertEquals(expected,0);
+   }
+
+   @Test
+   public void toCollect() {
+      int expected = shoppingList.getToCollect("Test");
+      assertEquals(expected,5);
    }
 }
