@@ -10,14 +10,13 @@ import com.google.gson.JsonParser;
 public class ShoppingList {
     private static final out o = new out();
 
+
     public static void main(String[] args) {
+
         printCurrent();
 
         int selection = 0;
         do {
-
-            System.out.println(getToCollect("Test"));
-            System.out.println(getCollected("Test"));
 
             o.printBorder();
 
@@ -67,16 +66,16 @@ public class ShoppingList {
     public static void addItem(String item, int count) {
         String fileName = "Items.json";
 
-        JsonObject d;
+        JsonObject itemObj;
 
         try (FileReader reader = new FileReader(fileName)) {
-            d = JsonParser.parseReader(reader).getAsJsonObject();
+            itemObj = JsonParser.parseReader(reader).getAsJsonObject();
         } catch (Exception e) {
-            d = new JsonObject();
-            d.add("PlaceHolder", new JsonArray());
+            itemObj = new JsonObject();
+            itemObj.add("PlaceHolder", new JsonArray());
 }
 
-        JsonArray items =  d.getAsJsonArray("Items");
+        JsonArray items =  itemObj.getAsJsonArray("Items");
 
         JsonObject newItem = new JsonObject();
         newItem.addProperty("Name", item);
@@ -86,7 +85,7 @@ public class ShoppingList {
         items.add(newItem);
 
         try (FileWriter writer = new FileWriter("Items.json")) {
-            writer.write(d.toString());
+            writer.write(itemObj.toString());
             writer.close();
 
         } catch (IOException e) {
@@ -99,16 +98,16 @@ public class ShoppingList {
     public static void updateItem(String item, int NumsCollected) {
         String fileName = "Items.json";
 
-        JsonObject d;
+        JsonObject itemObj;
 
         try (FileReader reader = new FileReader(fileName)) {
-            d = JsonParser.parseReader(reader).getAsJsonObject();
+            itemObj = JsonParser.parseReader(reader).getAsJsonObject();
         } catch (Exception e) {
-            d = new JsonObject();
-            d.add(item, new JsonArray());
+            itemObj = new JsonObject();
+            itemObj.add(item, new JsonArray());
         }
 
-        JsonArray items =  d.getAsJsonArray("Items");
+        JsonArray items =  itemObj.getAsJsonArray("Items");
 
         int size = (items.asList().size());
 
@@ -121,7 +120,7 @@ public class ShoppingList {
         }
 
         try (FileWriter writer = new FileWriter("Items.json")) {
-            writer.write(d.toString());
+            writer.write(itemObj.toString());
             writer.close();
 
         } catch (IOException e) {
@@ -133,16 +132,16 @@ public class ShoppingList {
     public static void removeItem(String item) {
         String fileName = "Items.json";
 
-        JsonObject d;
+        JsonObject itemObj;
 
         try (FileReader reader = new FileReader(fileName)) {
-            d = JsonParser.parseReader(reader).getAsJsonObject();
+            itemObj = JsonParser.parseReader(reader).getAsJsonObject();
         } catch (Exception e) {
-            d = new JsonObject();
-            d.add("PlaceHolder", new JsonArray());
+            itemObj = new JsonObject();
+            itemObj.add("PlaceHolder", new JsonArray());
         }
 
-        JsonArray items =  d.getAsJsonArray("Items");
+        JsonArray items =  itemObj.getAsJsonArray("Items");
 
         int size = (items.asList().size());
 
@@ -160,7 +159,7 @@ public class ShoppingList {
         if (!removed) System.out.println("Item name not found! Please try again.");
 
         try (FileWriter writer = new FileWriter("Items.json")) {
-            writer.write(d.toString());
+            writer.write(itemObj.toString());
             writer.close();
 
         } catch (IOException e) {
@@ -171,20 +170,20 @@ public class ShoppingList {
     public static JsonObject readItems() {
         String fileName = "Items.json";
 
-        JsonObject d;
+        JsonObject itemObj;
 
         try (FileReader reader = new FileReader(fileName)) {
-            d = JsonParser.parseReader(reader).getAsJsonObject();
+            itemObj = JsonParser.parseReader(reader).getAsJsonObject();
         } catch (Exception e) {
-            d = new JsonObject();
+            itemObj = new JsonObject();
         }
-        return d;
+        return itemObj;
     }
 
     public static void printCurrent() {
-        JsonObject d = readItems();
+        JsonObject itemObj = readItems();
 
-        JsonArray items =  d.getAsJsonArray("Items");
+        JsonArray items =  itemObj.getAsJsonArray("Items");
 
         int size = (items.asList().size());
 
@@ -196,9 +195,9 @@ public class ShoppingList {
     }
 
     public static int getCollected(String name) {
-        JsonObject d = readItems();
+        JsonObject itemObj = readItems();
 
-        JsonArray items =  d.getAsJsonArray("Items");
+        JsonArray items =  itemObj.getAsJsonArray("Items");
 
         int size = (items.asList().size());
 
@@ -214,9 +213,9 @@ public class ShoppingList {
     }
 
     public static int getToCollect(String name) {
-        JsonObject d = readItems();
+        JsonObject itemObj = readItems();
 
-        JsonArray items =  d.getAsJsonArray("Items");
+        JsonArray items =  itemObj.getAsJsonArray("Items");
 
         int size = (items.asList().size());
 
@@ -229,5 +228,60 @@ public class ShoppingList {
         }
 
         return 0;
+    }
+
+    public static void setCollected(String name, int collected) {
+        JsonObject itemObj = readItems();
+
+        JsonArray items =  itemObj.getAsJsonArray("Items");
+
+        int size = (items.asList().size());
+
+        for (int i = 0; i < size; i++) {
+            JsonObject it = items.get(i).getAsJsonObject();
+
+            if (it.get("Name").getAsString().equals(name)) {
+                it.addProperty("NumsCollected", collected);
+                System.out.println("Updated Items collected");
+            }
+        }
+
+        try (FileWriter writer = new FileWriter("Items.json")) {
+            writer.write(itemObj.toString());
+            writer.close();
+
+        } catch (IOException e) {
+            System.out.println("Failed");
+        }
+    }
+
+    public static void createItem(String name, int toCollect) {
+        String fileName = "Items.json";
+
+        JsonObject itemObj;
+
+        try (FileReader reader = new FileReader(fileName)) {
+            itemObj = JsonParser.parseReader(reader).getAsJsonObject();
+        } catch (Exception e) {
+            itemObj = new JsonObject();
+            itemObj.add("PlaceHolder", new JsonArray());
+}
+
+        JsonArray items =  itemObj.getAsJsonArray("Items");
+
+        JsonObject newItem = new JsonObject();
+        newItem.addProperty("Name", name);
+        newItem.addProperty("NumToCollect", toCollect);
+        newItem.addProperty("NumsCollected", 0);
+
+        items.add(newItem);
+
+        try (FileWriter writer = new FileWriter("Items.json")) {
+            writer.write(itemObj.toString());
+            writer.close();
+
+        } catch (IOException e) {
+            System.out.println("Failed");
+        }
     }
 };
