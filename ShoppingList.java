@@ -284,4 +284,43 @@ public class ShoppingList {
             System.out.println("Failed");
         }
     }
+
+    public static boolean deleteItem(String name) {
+        String fileName = "Items.json";
+
+        JsonObject itemObj;
+
+        try (FileReader reader = new FileReader(fileName)) {
+            itemObj = JsonParser.parseReader(reader).getAsJsonObject();
+        } catch (Exception e) {
+            itemObj = new JsonObject();
+            itemObj.add("PlaceHolder", new JsonArray());
+        }
+
+        JsonArray items =  itemObj.getAsJsonArray("Items");
+
+        int size = (items.asList().size());
+
+        boolean removed = false;
+
+        for (int i = 0; i < size; i++) {
+            JsonObject it = items.get(i).getAsJsonObject();
+            if (it.get("Name").toString().equals('"' + name + '"')) {
+                items.remove(i);
+                removed = true;
+                System.out.println("Removed " + name);
+            }
+        }
+        if (!removed) System.out.println("Item name not found! Please try again.");
+
+        try (FileWriter writer = new FileWriter("Items.json")) {
+            writer.write(itemObj.toString());
+            writer.close();
+            return true;
+
+        } catch (IOException e) {
+            System.out.println("Failed");
+            return false;
+        }
+    }
 };

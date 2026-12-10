@@ -21,6 +21,22 @@ public class TestShoppingList {
       shoppingList.createItem("TestCollectedUpdate", 5);
       shoppingList.setCollected("TestCollectedUpdate", 3);
       int actual = shoppingList.getCollected("TestCollectedUpdate");
+      shoppingList.deleteItem("TestCollectedUpdate");
       assertEquals(3,actual);
    }
+
+   @Test
+   public void addAnItem() {
+      shoppingList.createItem("Testing123", 2);
+      int actual = shoppingList.getToCollect("Testing123");
+      shoppingList.deleteItem("Testing123");
+      assertEquals(2,actual);
+   }
+
+   @Test
+   public void deleteItem() {
+      shoppingList.createItem("TestToDelete", 0);
+      assertEquals(true,shoppingList.deleteItem("TestToDelete"));
+   }
+
 }
